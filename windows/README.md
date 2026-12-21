@@ -18,7 +18,7 @@ Optional: double-click `Guardian Desktop.pyw` if file associations work, or run 
 
 ### Portable executable
 
-A separate bundled-runtime Windows package is planned through the repository's build workflow. Check [Releases](https://github.com/parvezmd2008/Personal-Attack-Surface-Guardian/releases) for an actual published executable ZIP. Until a build succeeds, use the source download above (Python required).
+The repository has a build workflow for a bundled-runtime Windows package. It runs the test suite and a packaged health/page smoke test before publishing the ZIP. Check [Releases](https://github.com/parvezmd2008/Personal-Attack-Surface-Guardian/releases) for an actual published executable ZIP. Until a build succeeds, use the source download above (Python required).
 
 ### Troubleshooting
 

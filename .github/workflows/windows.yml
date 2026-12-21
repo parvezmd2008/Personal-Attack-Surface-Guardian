@@ -1,0 +1,93 @@
+name: Windows portable build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/windows.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test backend and frontend contract
+        run: python -m unittest discover -s tests -v
+      - name: Bundle Python and Guardian
+        shell: pwsh
+        run: |
+          python -m pip install pyinstaller==6.11.1
+          python -m PyInstaller --noconfirm --clean --onedir --windowed --name Guardian --icon frontend/assets/guardian.ico --add-data "frontend;frontend" "Guardian Desktop.pyw"
+          if ($LASTEXITCODE -ne 0) { throw 'Package build failed' }
+      - name: Smoke-test packaged server
+        shell: pwsh
+        run: |
+          $env:GUARDIAN_PORT = '18765'
+          $env:GUARDIAN_DB = Join-Path $env:RUNNER_TEMP 'guardian-smoke.sqlite3'
+          $process = Start-Process -FilePath (Resolve-Path 'dist/Guardian/Guardian.exe') -ArgumentList '--server' -PassThru -WindowStyle Hidden
+          try {
+            $ready = $false
+            for ($i = 0; $i -lt 40; $i++) {
+              try {
+                $health = Invoke-RestMethod 'http://127.0.0.1:18765/api/health' -TimeoutSec 2
+                if ($health.service -eq 'Guardian' -and $health.storage -eq 'ready') {
+                  $page = Invoke-WebRequest 'http://127.0.0.1:18765/' -TimeoutSec 2
+                  if ($page.StatusCode -eq 200) { $ready = $true; break }
+                }
+              } catch {}
+              if ($process.HasExited) { break }
+              Start-Sleep -Milliseconds 500
+            }
+            if (-not $ready) { throw 'Packaged Guardian failed its health/page smoke test' }
+          } finally {
+            if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force }
+          }
+      - name: Assemble and hash portable ZIP
+        shell: pwsh
+        run: |
+          Copy-Item SECURITY.md dist/Guardian/
+          Copy-Item windows/PORTABLE.md dist/Guardian/README.md
+          Compress-Archive -Path dist/Guardian -DestinationPath Guardian-Windows-x64.zip
+          $hash = (Get-FileHash Guardian-Windows-x64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  Guardian-Windows-x64.zip" | Set-Content -Encoding ascii SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Guardian-Windows-x64
+          path: |
+            Guardian-Windows-x64.zip
+            SHA256SUMS.txt
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Guardian-Windows-x64
+      - name: Publish tested Windows ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          if gh release view v1.0.0 --repo "$REPO" >/dev/null 2>&1; then
+            echo "Release v1.0.0 already exists; leaving it unchanged."
+          else
+            gh release create v1.0.0 Guardian-Windows-x64.zip SHA256SUMS.txt --repo "$REPO" --target "$COMMIT" --title "Guardian 1.0.0 | Windows x64" --notes "Portable Windows package. Extract the ZIP and open Guardian.exe. Python is bundled. Edge or Chrome is required. The build runs the automated tests and packaged health/page smoke test before publishing. Local-only service; see SECURITY.md."
+          fi

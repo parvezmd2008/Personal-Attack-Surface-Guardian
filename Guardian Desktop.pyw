@@ -9,6 +9,7 @@ import time
 from urllib.request import ProxyHandler, build_opener
 
 ROOT = Path(__file__).resolve().parent
+FROZEN = getattr(sys, "frozen", False)
 URL = "http://127.0.0.1:8000/"
 LOCAL = Path(os.environ["LOCALAPPDATA"])
 opener = build_opener(ProxyHandler({}))
@@ -40,7 +41,8 @@ def start_backend():
     log_dir.mkdir(parents=True, exist_ok=True)
     log = log_dir / "server.log"
     with log.open("ab") as output:
-        child = subprocess.Popen([sys.executable, str(ROOT / "server.py")], cwd=ROOT,
+        command = [sys.executable, "--server"] if FROZEN else [sys.executable, str(ROOT / "server.py")]
+        child = subprocess.Popen(command, cwd=ROOT,
                                  env={**os.environ, "GUARDIAN_PORT":"8000"},
                                  stdin=subprocess.DEVNULL, stdout=output, stderr=output,
                                  creationflags=subprocess.CREATE_NO_WINDOW)
@@ -62,8 +64,22 @@ def launch():
                       "--user-data-dir=" + str(LOCAL / "Guardian" / "Desktop" / "Profile")])
 
 
+def packaged_server():
+    # The windowed executable has no console; keep diagnostics local.
+    from backend.server import main
+    directory = LOCAL / "Guardian" / "Desktop"
+    directory.mkdir(parents=True, exist_ok=True)
+    os.environ.setdefault("GUARDIAN_DB", str(directory / "guardian.sqlite3"))
+    with (directory / "packaged-server.log").open("a", encoding="utf-8", buffering=1) as log:
+        sys.stdout = sys.stderr = log
+        main()
+
+
 if __name__ == "__main__":
     try:
-        launch()
+        if FROZEN and "--server" in sys.argv[1:]:
+            packaged_server()
+        else:
+            launch()
     except Exception as error:
         ctypes.windll.user32.MessageBoxW(None, str(error), "Guardian Desktop", 16)

@@ -34,7 +34,9 @@ def build():
         code.append(f"<script>\n{js}\n</script>")
     page = page.replace("</body>", "\n".join(code) + "\n</body>")
     (ROOT / "Guardian.html").write_text(page, encoding="utf-8")
-    files = ["README.md", "SECURITY.md", ".gitignore", "server.py", "backend/server.py", "backend/storage.py", "backend/monitor.py",
+    files = ["README.md", "SECURITY.md", ".gitignore", "Start Guardian.cmd", "windows/README.md", "windows/PORTABLE.md",
+             "docs/README.md", "docs/USER_GUIDE.md", "backend/README.md", "frontend/README.md",
+             "frontend/assets/README.md", "tests/README.md", "server.py", "backend/server.py", "backend/storage.py", "backend/monitor.py",
              "tests/test_guardian.py", "tests/vault.cjs", "package_guardian.py",
              "Guardian Desktop.pyw", "Install Guardian Desktop.ps1", "frontend/assets/guardian.ico",
              "frontend/index.html", "frontend/guardian.css", *("frontend/" + name for name in scripts),
