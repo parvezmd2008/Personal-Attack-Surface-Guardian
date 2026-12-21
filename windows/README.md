@@ -1,5 +1,10 @@
 # Windows distribution
 
+> [!WARNING]
+> **Independent GitHub release — NOT Microsoft Store certified.**
+>
+> Guardian is not distributed, signed, reviewed, or endorsed by Microsoft. The Windows executable in this release is unsigned, so Microsoft Defender SmartScreen may display a warning or block it. Download only from the official GitHub Releases page and verify the published SHA-256 checksum before running. If you are unsure about the file, do not run it. You can use the Python source distribution instead. Do not disable Windows security protections.
+
 ## Microsoft Store packaging (in preparation)
 
 For a trusted, Microsoft-signed installation path, see the [Store submission and MSIX build guide](store/README.md). Guardian is not yet listed in the Microsoft Store.

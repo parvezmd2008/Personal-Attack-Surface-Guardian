@@ -4,6 +4,11 @@
 
 [**Download Guardian for Windows x64**](https://github.com/parvezmd2008/Personal-Attack-Surface-Guardian/releases/download/v1.0.0/Guardian-Windows-x64.zip) · [Source ZIP](https://github.com/parvezmd2008/Personal-Attack-Surface-Guardian/archive/refs/heads/main.zip) · [Windows setup](windows/README.md) · [Security model](SECURITY.md) · [Frontend](frontend/README.md) · [Backend](backend/README.md)
 
+> [!WARNING]
+> **Independent GitHub release — NOT Microsoft Store certified.**
+>
+> Guardian is not distributed, signed, reviewed, or endorsed by Microsoft. The Windows executable in this release is unsigned, so Microsoft Defender SmartScreen may display a warning or block it. Download only from the official GitHub Releases page and verify the published SHA-256 checksum before running. If you are unsure about the file, do not run it. You can use the Python source distribution instead. Do not disable Windows security protections.
+
 ## What Guardian does
 
 | Feature | Function |
@@ -37,11 +42,11 @@ Screenshots from Guardian's desktop QA run with a synthetic test workspace.
 
 ## Quick start on Windows
 
-### Portable executable (recommended)
+### Portable executable (unsigned GitHub release)
 
 1. [Download Guardian-Windows-x64.zip](https://github.com/parvezmd2008/Personal-Attack-Surface-Guardian/releases/download/v1.0.0/Guardian-Windows-x64.zip).
-2. Extract the complete archive and open **Guardian.exe**. Python is bundled; Edge or Chrome is required.
-3. Review the [release and checksum](https://github.com/parvezmd2008/Personal-Attack-Surface-Guardian/releases/tag/v1.0.0). The executable is unsigned.
+2. Verify the ZIP against the [published SHA-256 checksum](https://github.com/parvezmd2008/Personal-Attack-Surface-Guardian/releases/tag/v1.0.0).
+3. Extract the complete archive and open **Guardian.exe** if you trust the verified release. Python is bundled; Edge or Chrome is required.
 
 ### Source installation (Python required)
 
