@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060507">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 42'%3E%3Cpath fill='%23ff638c' d='M20 1 38 8v10h-7v-5L20 8.4 9 13v7c0 6 6.8 11.5 11 14 4-2.3 7.3-5.3 9.5-8.5H18V19h20c0 10-8.7 18.2-18 22C11.4 37.2 2 29.9 2 20V8z'/%3E%3C/svg%3E">
+  <title>Guardian — Personal Attack Surface</title>
+  <link rel="stylesheet" href="guardian.css">
+  <script defer src="vault.js"></script>
+  <script defer src="domain.js"></script>
+  <script defer src="dashboard.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="ambience.js"></script>
+  <script defer src="nova.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="waves" viewBox="0 0 24 24"><path d="M2 7q5-4 10 0t10 0M2 12q5-4 10 0t10 0M2 17q5-4 10 0t10 0"/></symbol>
+    <symbol id="news" viewBox="0 0 24 24"><path d="M21 4H6v15a2 2 0 0 1-4 0V8h4M4 21h15a2 2 0 0 0 2-2ZM10 8h7M10 12h3m3 0h1m-7 4h3m3 0h1"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.8 5.4v6.1c0 5.3 5.6 9.3 8.2 10.5 2.6-1.2 8.2-5.2 8.2-10.5V5.4Z"/><path d="m8.3 11.9 2.5 2.5 4.9-5.1"/></symbol>
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M1.8 12h5l3.1-9 4.2 18 3.1-9h5"/></symbol>
+    <symbol id="change" viewBox="0 0 24 24"><path d="M3 8h16m-4-4 4 4-4 4m6 4H5m4-4-4 4 4 4"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 6v12m8-12v12"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5 19 12 7 19.5Z"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><path d="M5 21v-1a7 6 0 0 1 14 0v1M12 12a4.5 4.5 0 1 1 0-9 4.5 4.5 0 1 1 0 9"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></symbol>
+    <symbol id="icon-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 3Q11 11 19 12 11 13 10 21 9 13 1 12 9 11 10 3ZM19 2v6m-3-3h6m-3 11v5m-2.5-2.5h5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+    <symbol id="task" viewBox="0 0 24 24"><path d="M21 12v7q0 2-2 2H5q-2 0-2-2V5q0-2 2-2h11M8 11l4 4 9-10"/></symbol>
+    <symbol id="key" viewBox="0 0 24 24"><path d="M14 14a6 6 0 1 0-4-4l-8 8v4h5v-3h3v-2ZM16 8h.1"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="bin" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4ZM10 20q2 3 4 0"/></symbol>
+  </svg>
+  <div class="ambient" aria-hidden="true">
+    <canvas id="tide"></canvas>
+    <div class="press">
+      <div class="edition">
+        <div class="masthead">Guardian Dispatch</div>
+        <div class="rule"><span>Security news</span><span>Digital edition</span><span>Vol. 01</span></div>
+        <div class="headline">Life online</div>
+        <div class="columns"><span class="cut"><svg aria-hidden="true"><use href="#globe"/></svg></span></div>
+        <div class="masthead small-type">Behind the domain</div>
+        <div class="columns"></div>
+      </div>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="brand" href="#overview" aria-label="Guardian home">
+        <svg viewBox="0 0 40 42" aria-hidden="true"><path fill="currentColor" d="M20 1 38 8v10h-7v-5L20 8.4 9 13v7c0 6 6.8 11.5 11 14 4-2.3 7.3-5.3 9.5-8.5H18V19h20c0 10-8.7 18.2-18 22C11.4 37.2 2 29.9 2 20V8z"/></svg>
+        Guardian
+      </a>
+      <nav id="nav" aria-label="Main">
+        <a href="#overview" aria-current="page">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#domains">Domains</a>
+        <a href="#activity">Activity</a>
+        <a href="#tasks">Tasks</a>
+      </nav>
+      <div class="extras">
+        <button id="command" title="Search and commands (Ctrl + K)" aria-label="Search and commands"><svg aria-hidden="true"><use href="#search"/></svg></button>
+        <button id="notifications" title="Notifications" aria-label="Notifications"><svg aria-hidden="true"><use href="#bell"/></svg></button>
+        <button class="sign" id="account"><svg aria-hidden="true"><use href="#user"/></svg><span>Sign in</span></button>
+        <button id="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div id="demo-bar" hidden>Demo data · Changes here are temporary <button data-demo hidden>Exit demo <svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <main>
+    <section id="overview" aria-labelledby="title">
+      <div class="wrap hero">
+        <div class="intro">
+          <div class="kicker"><i></i>Personal attack surface</div>
+          <h1 id="title"><span>Guard your</span> <em>digital life.<svg preserveAspectRatio="none" viewBox="0 0 450 37" aria-hidden="true"><path d="M5 32Q190 -6 443 14Q297 6 153 27"/></svg></em></h1>
+          <p>Track your domains, catch DNS changes and stay on top of security tasks in one place.</p>
+          <div class="actions">
+            <a href="#dashboard" class="primary">Open dashboard <svg aria-hidden="true"><use href="#up"/></svg></a>
+            <button id="tour-open"><span><svg aria-hidden="true"><use href="#play"/></svg></span>Play tour</button>
+          </div>
+        </div>
+        <div class="stage"><div class="composition">
+    <div class="halo"></div>
+    <div class="paper"></div>
+    <button class="machine" data-chat aria-label="Chat with Nova">
+      <img src="assets/nova.png" alt="" width="1254" height="1254" fetchpriority="high">
+      <div class="screen">
+        <svg viewBox="0 0 190 140" class="pixel" aria-hidden="true"><g class="pupils"><path d="M50 29h18v42H50ZM123 29h18v42h-18Z"/></g>
+          <path class="smile" d="M44 87h12v11h12v10h54V98h12V87h12v14h-10v10h-11v9H65v-9H54v-10H44Z"/>
+          <path class="blush" d="M21 76h16v6H21Zm133 0h16v6h-16Z"/></svg>
+      </div>
+    </button>
+    <button class="say" data-chat><svg aria-hidden="true"><use href="#spark"/></svg>Ask Nova <svg aria-hidden="true"><use href="#up"/></svg></button>
+  </div></div>
+        <div class="switches" role="group" aria-label="Backdrop, sound and motion">
+          <select id="highlight" aria-label="Highlight colour"><option value="violet">Ultraviolet</option><option value="gold">Solar gold</option><option value="ice">Glacier</option><option value="pink">Rose</option></select>
+          <button id="backdrop" title="Switch to newsprint" aria-label="Switch to newsprint background"><svg aria-hidden="true"><use href="#waves"/></svg><span>Waves</span></button>
+          <button id="sound" title="Enable sounds" aria-label="Enable sounds"><svg aria-hidden="true"><use href="#mute"/></svg></button><button id="motion" title="Pause motion" aria-label="Pause motion"><svg aria-hidden="true"><use href="#pause"/></svg></button></div>
+      </div>
+      <section class="wrap quick" aria-label="Shortcuts">
+        <button class="poster domain-shortcut" data-add>
+          <span aria-hidden="true" class="serial">01</span>
+          <span class="art"><img width="448" height="448" src="assets/chrome-domain.png" alt="" draggable="false"></span>
+          <b>Add domain</b>
+          <span class="launch"><svg aria-hidden="true"><use href="#up"/></svg></span>
+        </button>
+        <a class="poster activity-shortcut" href="#activity">
+          <span aria-hidden="true" class="serial">02</span>
+          <span class="art"><img width="448" height="448" src="assets/chrome-activity.png" alt="" draggable="false"></span>
+          <b>Activity</b>
+          <span class="launch"><svg aria-hidden="true"><use href="#up"/></svg></span>
+        </a>
+        <a class="poster tasks-shortcut" href="#tasks">
+          <span aria-hidden="true" class="serial">03</span>
+          <span class="art"><img width="448" height="448" src="assets/chrome-tasks.png" alt="" draggable="false"></span>
+          <b>My tasks</b>
+          <span class="launch"><svg aria-hidden="true"><use href="#up"/></svg></span>
+        </a>
+        <button class="poster nova-shortcut" data-chat>
+          <span aria-hidden="true" class="serial">04</span>
+          <span class="art"><img width="448" height="448" src="assets/chrome-nova.png" alt="" draggable="false"></span>
+          <b>Ask Nova</b>
+          <span class="launch"><svg aria-hidden="true"><use href="#up"/></svg></span>
+        </button>
+    </section>
+      <div class="wrap below"><button data-demo>Explore with sample data <svg aria-hidden="true"><use href="#arrow"/></svg></button><button id="guide-open"><svg aria-hidden="true"><use href="#book"/></svg> Quick guide</button></div>
+    </section>
+    <div class="wrap">
+      <section id="dashboard" class="workspace" hidden>
+        <div class="section-head"><div><div class="kicker" id="workspace-name"></div><h2>Dashboard</h2></div>
+          <div class="tools"><button id="report" class="secondary"><svg aria-hidden="true"><use href="#icon-download"/></svg> Reports</button><button class="primary" data-add><svg aria-hidden="true"><use href="#plus"/></svg> Add domain</button></div>
+        </div>
+        <div id="start-panel" class="pink">
+          <div><h3>Start with a <em>closer look.</em></h3>
+            <p>Explore a sample workspace or add your first domain above.</p></div>
+          <button class="secondary" id="open-sample">Try demo <svg><use href="#arrow"/></svg></button>
+        </div>
+        <div class="stats">
+          <a href="#domains" style="--tone:var(--rose)"><span><svg aria-hidden="true"><use href="#globe"/></svg> Total domains</span><strong id="total">0</strong><svg aria-hidden="true"><use href="#up"/></svg></a>
+          <a href="#domains" data-filter="verified" style="--tone:var(--mint)"><span><svg aria-hidden="true"><use href="#shield"/></svg> Verified</span><strong id="verified">0</strong><svg aria-hidden="true"><use href="#up"/></svg></a>
+          <a href="#domains" data-filter="monitor" style="--tone:var(--lilac)"><span><svg aria-hidden="true"><use href="#pulse"/></svg> Monitoring</span><strong id="monitored">0</strong><svg aria-hidden="true"><use href="#up"/></svg></a>
+          <a href="#domains" data-filter="changed" style="--tone:var(--gold)"><span><svg aria-hidden="true"><use href="#change"/></svg> DNS changes</span><strong id="changes">0</strong><svg aria-hidden="true"><use href="#up"/></svg></a>
+        </div>
+        <div class="board">
+          <div class="panel"><div class="section-head"><h3>DNS checks</h3><select id="period" aria-label="Chart period"><option value="7">Last 7 days</option><option value="14">Last 14 days</option></select></div>
+            <div id="chart"></div><p id="chart-info"></p></div>
+          <div class="panel"><div class="section-head"><h3>Setup progress</h3><svg aria-hidden="true"><use href="#shield"/></svg></div>
+            <div class="coverage"><div id="ring"><b>0%</b></div><p id="coverage-info"></p></div>
+            <a href="#domains">Manage domains <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="panel"><div class="section-head"><h3>Needs attention</h3><button class="small" data-chat><svg aria-hidden="true"><use href="#spark"/></svg> Ask Nova</button></div><div id="alerts"></div></div>
+          <div class="panel"><div class="section-head"><h3>Tasks</h3><button data-new class="small"><svg aria-hidden="true"><use href="#plus"/></svg> New task</button></div><div id="next-tasks"></div><a href="#tasks">All tasks <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </div>
+        <div class="below"><button data-demo>Explore with sample data <svg aria-hidden="true"><use href="#arrow"/></svg></button><button data-guide><svg aria-hidden="true"><use href="#book"/></svg> Quick guide</button></div>
+      </section>
+      <section id="domains" hidden class="workspace" aria-labelledby="inventory-title">
+        <div class="section-head">
+          <h2 id="inventory-title">Your domains</h2>
+          <div class="tools">
+            <label class="search-box" hidden><svg><use href="#search"/></svg><input id="search-box" type="search" aria-label="Search domains" placeholder="Search domains"></label>
+            <select id="filter" aria-label="Filter domains"><option value="all">All domains</option><option value="verified">Verified</option><option value="unverified">Unverified</option><option value="monitor">Monitoring</option><option value="changed">DNS changes</option></select>
+            <button class="secondary" id="export" hidden><svg><use href="#icon-download"/></svg>Export report</button>
+            <button class="primary" data-add><svg><use href="#plus"/></svg>Add domain</button>
+          </div>
+        </div>
+        <p id="inventory-summary" role="status"></p>
+        <ul id="inventory"></ul>
+        <div class="empty" id="empty-domains">
+          <svg><use href="#globe"/></svg>
+          <div><h3>No domains yet</h3><p>Add a domain you control to start tracking its DNS records.</p><button data-guide class="secondary">How it works</button></div>
+        </div>
+        <p id="no-match" hidden>No domains match your search.</p>
+      </section>
+      <section id="activity" class="workspace" aria-labelledby="activity-title" hidden>
+        <div class="section-head"><h2 id="activity-title">Recent activity</h2><a href="#domains">View domains <svg><use href="#arrow"/></svg></a></div>
+        <div class="empty" id="empty-activity">
+          <svg><use href="#pulse"/></svg><div><h3>No checks yet</h3><p>DNS snapshots and verification results will appear here.</p><button class="secondary" data-add>Add domain</button></div>
+        </div>
+        <div class="tools" id="timeline-options"><button data-timeline="all" aria-pressed="true">All events</button><button data-timeline="changed">Changes</button><button data-timeline="verify">Verification</button></div><ol id="events"></ol>
+      </section>
+      <section id="tasks" class="workspace" hidden>
+        <div class="section-head"><h2>My tasks</h2><button data-new class="primary"><svg aria-hidden="true"><use href="#plus"/></svg> New task</button></div>
+        <div id="task-board"></div>
+      </section>
+      <footer><span id="privacy">Saved in this browser</span><span><button data-guide><svg aria-hidden="true"><use href="#book"/></svg> Help</button><button data-chat><svg aria-hidden="true"><use href="#spark"/></svg> Ask Nova</button></span></footer>
+    </div>
+  </main>
+  <div id="wipe" aria-hidden="true"></div>
+  <dialog id="auth" class="" aria-labelledby="auth-title">
+    <div class="section-head"><h2 id="auth-title">Sign in</h2><button class="round" data-close aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <p class="note" id="account-note">Your password unlocks an encrypted workspace in this browser. Use a unique password. There's no online recovery.</p>
+    <form id="auth-form">
+      <label id="location-field" hidden>Account location<select id="account-location"><option value="server">Guardian server on this computer</option><option value="browser">This browser only (existing accounts)</option></select></label>
+      <label id="name-field" hidden>Display name<input id="display-name" autocomplete="nickname" maxlength="30" placeholder="Your name"></label>
+      <label>Email<input type="email" required id="email" placeholder="you@example.com" autocomplete="username" maxlength="160"></label>
+      <label>Password<input type="password" id="password" required autocomplete="current-password" maxlength="256"></label>
+      <label id="confirm-field" hidden>Repeat password<input type="password" id="password-again" autocomplete="new-password" maxlength="256"></label>
+      <small id="length-hint" hidden>Use 12 characters or more.</small>
+      <p class="error" id="auth-status" role="status"></p>
+      <button class="primary" id="submit-auth">Sign in</button>
+      <button type="button" id="auth-toggle">Create an account</button>
+    </form>
+  </dialog>
+  <dialog id="profile" class="" aria-labelledby="profile-title">
+    <div class="section-head"><h2 id="profile-title">Your account</h2><button class="round" data-close aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div id="profile-info"></div><p class="note">Your domains and tasks are encrypted on this device. Refreshing the page locks this account. Clearing site data removes it.</p><div class="actions"><button class="primary" id="logout"><svg aria-hidden="true"><use href="#key"/></svg> Lock &amp; sign out</button></div>
+  </dialog>
+  <dialog id="palette" class="" aria-labelledby="palette-title">
+    <div class="section-head"><h2 id="palette-title">Search Guardian</h2><button class="round" data-close aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <input type="search" autocomplete="off" aria-label="Search commands and domains" placeholder="Search pages, actions and domains" id="query" autofocus><div id="matches"></div>
+  </dialog>
+  <dialog id="alerts-dialog" class="" aria-labelledby="alerts-dialog-title">
+    <div class="section-head"><h2 id="alerts-dialog-title">Notifications</h2><button class="round" data-close aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div id="inbox"></div>
+  </dialog>
+  <dialog id="task-editor" class="" aria-labelledby="task-editor-title">
+    <div class="section-head"><h2 id="task-editor-title">New task</h2><button class="round" data-close aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <form id="task-form">
+      <label>Task<input id="task-title" required maxlength="100" placeholder="Review DNS settings" autofocus></label>
+      <label>Related domain<select id="task-domain"></select></label>
+      <div class="fields"><label>Priority<select id="priority"><option>Normal</option><option>High</option><option>Low</option></select></label><label>Due date<input type="date" id="due" max="9999-12-31"></label></div>
+      <label>Stage<select id="task-stage"><option value="0">To do</option><option value="1">In progress</option><option value="2">Done</option></select></label>
+      <p class="error" role="status"></p>
+      <div class="actions"><button class="primary">Save task</button><button type="button" id="delete-task"><svg aria-hidden="true"><use href="#bin"/></svg> Delete</button></div>
+    </form>
+  </dialog>
+  <dialog id="reports" class="" aria-labelledby="reports-title">
+    <div class="section-head"><h2 id="reports-title">Workspace report</h2><button class="round" data-close aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div id="report-body"></div><p class="note">Exports are unencrypted. Keep them private.</p>
+    <div class="actions"><button id="download" class="primary"><svg aria-hidden="true"><use href="#icon-download"/></svg> Save JSON</button><button id="print" class="secondary">Print / PDF</button></div>
+  </dialog>
+  <dialog id="confirm" class="" aria-labelledby="confirm-title">
+    <div class="section-head"><h2 id="confirm-title">Remove domain?</h2><button class="round" data-close aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <p id="remove-message" class="note"></p><div class="actions"><button id="remove-domain" class="primary">Remove</button><button data-close>Cancel</button></div>
+  </dialog>
+  <dialog id="chat" class="" aria-labelledby="chat-title">
+    <div class="section-head"><h2 id="chat-title"><svg aria-hidden="true"><use href="#spark"/></svg> Nova</h2><button class="round" data-close aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div class="chat-options"><small id="chat-mode">Local guide</small><button id="clear-chat">Clear chat</button></div>
+    <div class="nova-friend"><div class="nova-dot"><i></i><i></i></div><span>Guardian assistant</span></div>
+    <div id="conversation" role="log" aria-label="Conversation"></div>
+    <div id="prompts"></div>
+    <form id="chat-form"><input type="text" id="message" placeholder="Ask Nova…" aria-label="Message Nova" autocomplete="off" maxlength="800" required autofocus><button class="primary" id="send" aria-label="Send message"><svg aria-hidden="true"><use href="#icon-send"/></svg></button></form>
+    <small>On this device only. Keep passwords out of chat.</small>
+  </dialog>
+  <dialog id="tour" class="" aria-labelledby="tour-title">
+    <div class="section-head"><h2 id="tour-title">Guardian in 20 seconds</h2><button class="round" data-close aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div id="reel" aria-live="polite"></div>
+    <div id="beats"></div>
+    <div id="transport"><button id="previous" aria-label="Previous scene"><svg aria-hidden="true"><use href="#back"/></svg></button><button id="play-tour" aria-label="Pause tour"><svg aria-hidden="true"><use href="#pause"/></svg></button><button id="next" aria-label="Next scene"><svg aria-hidden="true"><use href="#arrow"/></svg></button><a class="primary" href="#dashboard">Dashboard <svg aria-hidden="true"><use href="#up"/></svg></a></div>
+  </dialog>
+  <dialog id="add-dialog" aria-labelledby="add-title">
+    <div class="section-head"><h2 id="add-title">Add domain</h2><button class="round" data-close aria-label="Close"><svg><use href="#close"/></svg></button></div>
+    <form id="domain-form">
+      <label for="domain">Domain name</label>
+      <input id="domain" type="text" placeholder="example.com" autocapitalize="none" spellcheck="false" required autofocus aria-describedby="hint form-message">
+      <small id="hint">Enter a domain you control without https:// or a path.</small>
+      <p id="form-message" role="status"></p>
+      <div class="actions"><button class="primary" type="submit" id="save">Save domain</button><button class="secondary" type="submit">Preview domain</button></div>
+    </form>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="section-head"><h2 id="guide-title">Quick guide</h2><button class="round" data-close aria-label="Close"><svg><use href="#close"/></svg></button></div>
+    <ol>
+      <li><strong>Save a domain</strong><p>Enter a name like example.com. Preview checks the format. Save adds it to this browser.</p></li>
+      <li><strong>Verify ownership</strong><p>Open Verify domain control, generate a TXT record, and add it with your DNS provider. Use Check TXT record when published.</p></li>
+      <li><strong>Set a baseline</strong><p>Run Check public DNS and save a snapshot as your baseline. Guardian highlights domains that differ from that snapshot.</p></li>
+      <li><strong>Watch for changes</strong><p>Server accounts can monitor verified domains every 15 minutes while Guardian runs. Guest and browser checks need a visible tab. Each domain retains its last 10 snapshots.</p></li>
+    </ol>
+    <button id="listen" aria-controls="audio-player"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Play walkthrough</span></button>
+    <button class="primary" data-add><svg><use href="#plus"/></svg>Add domain</button>
+  </dialog>
+  <div id="audio-player" hidden>
+    <audio controls preload="none" src="assets/Guardian-Walkthrough.wav" aria-label="Guardian walkthrough"></audio>
+    <button id="stop-audio" aria-label="Close walkthrough"><svg><use href="#close"/></svg></button>
+  </div>
+  <p id="result" role="status"></p>
+</body>
+</html>
