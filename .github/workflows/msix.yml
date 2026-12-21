@@ -1,0 +1,98 @@
+name: Microsoft Store MSIX candidate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/msix.yml'
+      - 'windows/store/**'
+  workflow_dispatch:
+    inputs:
+      identity_name:
+        description: 'Exact Package/Identity/Name from Partner Center'
+        required: true
+        type: string
+      publisher:
+        description: 'Exact Package/Identity/Publisher (CN=...) from Partner Center'
+        required: true
+        type: string
+      publisher_display_name:
+        description: 'Exact publisher display name from Partner Center'
+        required: true
+        type: string
+      display_name:
+        description: 'Reserved app display name'
+        required: true
+        type: string
+      version:
+        description: 'Four-part Store version (last part 0)'
+        required: true
+        default: '1.0.0.0'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  msix:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      IDENTITY_NAME: ${{ inputs.identity_name || 'Guardian.PackagingPreview' }}
+      PUBLISHER: ${{ inputs.publisher || 'CN=Guardian Packaging Preview' }}
+      PUBLISHER_DISPLAY_NAME: ${{ inputs.publisher_display_name || 'Guardian Packaging Preview' }}
+      DISPLAY_NAME: ${{ inputs.display_name || 'Personal Attack Surface Guardian' }}
+      PACKAGE_VERSION: ${{ inputs.version || '1.0.0.0' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run automated tests
+        run: python -m unittest discover -s tests -v
+      - name: Bundle Guardian
+        shell: pwsh
+        run: |
+          python -m pip install pyinstaller==6.11.1
+          python -m PyInstaller --noconfirm --clean --onedir --windowed --name Guardian --icon frontend/assets/guardian.ico --add-data "frontend;frontend" "Guardian Desktop.pyw"
+          if ($LASTEXITCODE -ne 0) { throw 'Package build failed' }
+      - name: Smoke test the packaged backend
+        shell: pwsh
+        run: |
+          $env:GUARDIAN_PORT = '18765'
+          $env:GUARDIAN_DB = Join-Path $env:RUNNER_TEMP 'guardian-msix-smoke.sqlite3'
+          $process = Start-Process -FilePath (Resolve-Path 'dist/Guardian/Guardian.exe') -ArgumentList '--server' -PassThru -WindowStyle Hidden
+          try {
+            $ready = $false
+            for ($i = 0; $i -lt 40; $i++) {
+              try {
+                $health = Invoke-RestMethod 'http://127.0.0.1:18765/api/health' -TimeoutSec 2
+                if ($health.service -eq 'Guardian' -and $health.storage -eq 'ready') {
+                  $page = Invoke-WebRequest 'http://127.0.0.1:18765/' -TimeoutSec 2
+                  if ($page.StatusCode -eq 200) { $ready = $true; break }
+                }
+              } catch {}
+              if ($process.HasExited) { break }
+              Start-Sleep -Milliseconds 500
+            }
+            if (-not $ready) { throw 'Packaged server failed smoke test' }
+          } finally {
+            if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force }
+          }
+      - name: Create and validate unsigned MSIX candidate
+        shell: pwsh
+        run: |
+          ./windows/store/Build-MSIX.ps1 -AppDir dist/Guardian -Output out/Guardian-Store-x64.msix -IdentityName $env:IDENTITY_NAME -Publisher $env:PUBLISHER -PublisherDisplayName $env:PUBLISHER_DISPLAY_NAME -DisplayName $env:DISPLAY_NAME -Version $env:PACKAGE_VERSION
+          $hash = (Get-FileHash out/Guardian-Store-x64.msix -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  Guardian-Store-x64.msix" | Set-Content -Encoding ascii out/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Guardian-Store-candidate-x64
+          path: out/
+          if-no-files-found: error

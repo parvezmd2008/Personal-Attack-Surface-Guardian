@@ -1,6 +1,10 @@
 # Windows distribution
 
-## Portable executable — recommended
+## Microsoft Store packaging (in preparation)
+
+For a trusted, Microsoft-signed installation path, see the [Store submission and MSIX build guide](store/README.md). Guardian is not yet listed in the Microsoft Store.
+
+## Portable executable
 
 [Download Guardian-Windows-x64.zip](https://github.com/parvezmd2008/Personal-Attack-Surface-Guardian/releases/download/v1.0.0/Guardian-Windows-x64.zip) (Python bundled). Extract the whole archive and open **Guardian.exe**. Edge or Chrome is required. See [portable guide](PORTABLE.md) and the [release checksum](https://github.com/parvezmd2008/Personal-Attack-Surface-Guardian/releases/tag/v1.0.0). The Windows build passed its test suite and packaged smoke test. The executable is unsigned.
 
