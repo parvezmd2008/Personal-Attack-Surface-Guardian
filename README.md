@@ -15,6 +15,26 @@
 | Nova assistant | Ask workspace questions, review suggested tasks, and use on-device chat where supported. |
 | Desktop experience | Dedicated Chrome or Edge app window, animated navigation, reporting and a guided tour. |
 
+## App screenshots
+
+Screenshots from Guardian's desktop QA run with a synthetic test workspace.
+
+### Dashboard
+
+![Guardian dashboard](docs/screenshots/Guardian-dashboard.png)
+
+### Domain inventory and ownership verification
+
+![Guardian domain inventory](docs/screenshots/Guardian-domains.png)
+
+### Security task board
+
+![Guardian tasks](docs/screenshots/Guardian-tasks.png)
+
+### Local account and encrypted workspace
+
+![Guardian account](docs/screenshots/Guardian-account.png)
+
 ## Quick start on Windows
 
 ### Portable executable (recommended)
