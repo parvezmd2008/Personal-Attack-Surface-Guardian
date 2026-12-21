@@ -1,6 +1,10 @@
 # Windows distribution
 
-## Download and run
+## Portable executable — recommended
+
+[Download Guardian-Windows-x64.zip](https://github.com/parvezmd2008/Personal-Attack-Surface-Guardian/releases/download/v1.0.0/Guardian-Windows-x64.zip) (Python bundled). Extract the whole archive and open **Guardian.exe**. Edge or Chrome is required. See [portable guide](PORTABLE.md) and the [release checksum](https://github.com/parvezmd2008/Personal-Attack-Surface-Guardian/releases/tag/v1.0.0). The Windows build passed its test suite and packaged smoke test. The executable is unsigned.
+
+## Source download and run (Python required)
 
 [Download the Windows-ready repository ZIP](https://github.com/parvezmd2008/Personal-Attack-Surface-Guardian/archive/refs/heads/main.zip). Extract the archive fully before opening it.
 
@@ -16,9 +20,9 @@ Optional: double-click `Guardian Desktop.pyw` if file associations work, or run 
 & '.\Install Guardian Desktop.ps1'
 ```
 
-### Portable executable
+### Build workflow
 
-The repository has a build workflow for a bundled-runtime Windows package. It runs the test suite and a packaged health/page smoke test before publishing the ZIP. Check [Releases](https://github.com/parvezmd2008/Personal-Attack-Surface-Guardian/releases) for an actual published executable ZIP. Until a build succeeds, use the source download above (Python required).
+The [Windows release workflow](https://github.com/parvezmd2008/Personal-Attack-Surface-Guardian/actions/workflows/windows.yml) runs the test suite and packaged health/page smoke test before publishing a versioned ZIP. The source install above remains available for development.
 
 ### Troubleshooting
 

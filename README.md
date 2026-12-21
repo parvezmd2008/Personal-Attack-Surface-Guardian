@@ -2,7 +2,7 @@
 
 **A local-first cybersecurity desktop workspace for tracking your own domains, DNS changes, and remediation tasks.**
 
-[Download for Windows (ZIP)](https://github.com/parvezmd2008/Personal-Attack-Surface-Guardian/archive/refs/heads/main.zip) · [Windows setup](windows/README.md) · [Security model](SECURITY.md) · [Frontend](frontend/README.md) · [Backend](backend/README.md)
+[**Download Guardian for Windows x64**](https://github.com/parvezmd2008/Personal-Attack-Surface-Guardian/releases/download/v1.0.0/Guardian-Windows-x64.zip) · [Source ZIP](https://github.com/parvezmd2008/Personal-Attack-Surface-Guardian/archive/refs/heads/main.zip) · [Windows setup](windows/README.md) · [Security model](SECURITY.md) · [Frontend](frontend/README.md) · [Backend](backend/README.md)
 
 ## What Guardian does
 
@@ -16,6 +16,14 @@
 | Desktop experience | Dedicated Chrome or Edge app window, animated navigation, reporting and a guided tour. |
 
 ## Quick start on Windows
+
+### Portable executable (recommended)
+
+1. [Download Guardian-Windows-x64.zip](https://github.com/parvezmd2008/Personal-Attack-Surface-Guardian/releases/download/v1.0.0/Guardian-Windows-x64.zip).
+2. Extract the complete archive and open **Guardian.exe**. Python is bundled; Edge or Chrome is required.
+3. Review the [release and checksum](https://github.com/parvezmd2008/Personal-Attack-Surface-Guardian/releases/tag/v1.0.0). The executable is unsigned.
+
+### Source installation (Python required)
 
 1. [Download the ZIP](https://github.com/parvezmd2008/Personal-Attack-Surface-Guardian/archive/refs/heads/main.zip) and extract it.
 2. Install Python 3.10+ if it is not installed, and have Microsoft Edge or Google Chrome available.
@@ -54,7 +62,7 @@ SQLite (encrypted workspace + monitoring metadata)
 python -m unittest discover -s tests -v
 ```
 
-Seven test groups passed before the first public release. Install Node.js to include the frontend encryption and HTTP integration checks. DNS verification is simulated in the automated tests.
+Seven test groups passed before the first public release. The automated Windows build also passed the tests and packaged health/page smoke test. Install Node.js to include the frontend encryption and HTTP integration checks. DNS verification is simulated in the automated tests.
 
 ## Working with Guardian
 
